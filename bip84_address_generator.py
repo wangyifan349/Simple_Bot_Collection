@@ -1,7 +1,8 @@
-# Install dependency:
-# pip install bip-utils
+# Install from the official GitHub repository:
+# python -m pip uninstall -y bip-utils
+# python -m pip install --upgrade git+https://github.com/ebellocchia/bip_utils.git
 #
-# GitHub:
+# Official repository:
 # https://github.com/ebellocchia/bip_utils
 
 from bip_utils import (
@@ -22,13 +23,11 @@ mnemonic = Bip39MnemonicGenerator().FromWordsNumber(
 
 # Generate the seed from the mnemonic
 seed_bytes = Bip39SeedGenerator(mnemonic).Generate(PASSPHRASE)
-
 # Create a Bitcoin mainnet BIP84 context
 bip84_ctx = Bip84.FromSeed(
     seed_bytes,
     Bip84Coins.BITCOIN,
 )
-
 print(f"Mnemonic: {mnemonic}")
 print()
 print("Index\tAddress")
@@ -38,5 +37,4 @@ for index in range(10):
     path = f"m/84'/0'/0'/0/{index}'"
     address_ctx = bip84_ctx.DerivePath(path)
     address = address_ctx.PublicKey().ToAddress()
-
     print(f"{index}\t{address}")
